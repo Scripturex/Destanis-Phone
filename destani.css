@@ -565,3 +565,16 @@
 #gp-phone .gp-sms-photo-ideas { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
 #gp-phone .gp-sms-photo-ideas button { border: 1px solid var(--gp-border, rgba(255,255,255,.2)); background: rgba(255,255,255,.06); color: var(--gp-text); border-radius: 99px; padding: 5px 11px; font: inherit; font-size: 12px; cursor: pointer; }
 #gp-phone .gp-sms-photo-ideas button:active { background: var(--gp-accent-a, #e2b55a); color: #111; }
+
+/* Camera: real photos */
+#gp-phone .dp-photo.real img, #gp-phone .dp-viewfinder.has-shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#gp-phone .dp-photo-big.real { aspect-ratio: auto; background: #000; }
+#gp-phone .dp-photo-big.real img { display: block; width: 100%; height: auto; border-radius: 14px; }
+#gp-phone .dp-vf-status { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #fff; text-shadow: 0 1px 3px #000; }
+#gp-phone .dp-cam-opts { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0 4px; }
+#gp-phone .dp-cam-real { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gp-text); }
+#gp-phone .dp-cam-opts select { width: auto; padding: 6px 10px; }
+#gp-phone .dp-card > b { display: block; color: var(--gp-text); margin-bottom: 4px; }
+#gp-phone .dp-cam-real { flex-direction: row !important; white-space: nowrap; }
+#gp-phone .dp-cam-real input { width: 18px !important; height: 18px; margin: 0; flex: none; accent-color: var(--gp-accent-a, #e2b55a); }
+#gp-phone .dp-cam-opts select { flex: 0 0 auto; width: 90px !important; }

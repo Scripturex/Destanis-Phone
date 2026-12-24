@@ -2,6 +2,10 @@
 import * as D from './destani.js';
 import { petSvg } from './pets.js';
 import * as N from './netflix.js';
+import { canMakeImages, makeImage } from './photo-gen.js';
+import { getThreadList } from './state.js';
+import { setSmsAttachment } from './sms-attachments.js';
+import { openPhone } from './ui.js';
 import { getBank, fmtMoney } from './bank.js';
 
 export const DP_APPS = D.DP_APPS;
@@ -196,23 +200,49 @@ function renderCamera(screen, api, h) {
     const g = D.dpStore();
     const cur = tabOf('camera', 'camera');
     const filter = ui.filter || 'none';
-    const photo = (p) => `<button type="button" class="dp-photo dp-f-${p.filter}" data-do="view" data-arg="${p.id}" style="--h:${p.hue}"><span>${esc(p.caption)}</span></button>`;
+    if (ui.canImg === undefined) { ui.canImg = null; canMakeImages().then((ok) => { ui.canImg = ok; if (ui.real === undefined) ui.real = ok; if (screen.querySelector('.dp-app-camera')) api.render(); }); }
+    const real = ui.canImg && ui.real !== false;
+    const photo = (p) => `<button type="button" class="dp-photo dp-f-${p.filter} ${p.image ? 'real' : ''}" data-do="view" data-arg="${p.id}" style="--h:${p.hue}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<span>${esc(p.caption)}</span></button>`;
     const open = g.photos.find((p) => p.id === ui.photo);
     if (open) {
-        const body = `<div class="dp-photo-big dp-f-${open.filter}" style="--h:${open.hue}"><span>${esc(open.caption)}</span></div><div class="dp-card"><p>${esc(open.description)}</p><small class="dp-meta">${esc(D.FILTERS.find((f) => f[0] === open.filter)?.[1] || '')} · ${D.ago(open)}</small></div>${btn(`${ic('fa-trash')} Delete`, 'del', open.id, 'dp-danger')}`;
+        const threads = (() => { try { return getThreadList().filter((t) => !t.isGroup).slice(0, 12); } catch { return []; } })();
+        const body = `<div class="dp-photo-big dp-f-${open.filter} ${open.image ? 'real' : ''}" style="--h:${open.hue}">${open.image ? `<img src="${esc(open.image)}" alt="${esc(open.description)}">` : `<span>${esc(open.caption)}</span>`}</div>
+            <div class="dp-card"><b>${esc(open.caption)}</b><p>${esc(open.description)}</p><small class="dp-meta">${esc(D.FILTERS.find((f) => f[0] === open.filter)?.[1] || '')} · ${D.ago(open)}</small></div>
+            ${open.image && threads.length ? `<div class="dp-sub">Send in Messages</div><div class="dp-chips">${threads.map((t) => `<button type="button" class="dp-chipbtn" data-do="send" data-arg="${esc(t.key)}">${ic('fa-paper-plane')} ${esc(t.name)}</button>`).join('')}</div>` : ''}
+            ${!open.image && ui.canImg ? btn(`${ui.busy === 'dev' ? ic('fa-spinner fa-spin') : ic('fa-wand-magic-sparkles')} Make it a real photo`, 'develop', open.id, 'dp-primary dp-wide') : ''}
+            ${btn(`${ic('fa-trash')} Delete`, 'del', open.id, 'dp-danger dp-wide')}`;
         h.do.del = (id) => act(api, () => { D.deletePhoto(id); ui.photo = null; }, 'Deleted', 'fa-trash');
+        h.do.send = (key) => { setSmsAttachment(key, { image: open.image, description: open.description }); openPhone(key); };
+        h.do.develop = () => busy(api, 'dev', async () => { open.image = await makeImage(`${open.subject}. ${open.description}`, { aspect: open.aspect || '1:1' }); D.saveMetaNow(); }, 'Photo ready', 'fa-image');
         const root = shell(screen, 'camera', body, { title: 'Photo', back: 'photo' });
         root.querySelector('[data-do="back"]')?.addEventListener('click', () => { ui.photo = null; }, true);
         return root;
     }
     let body;
     if (cur === 'camera') {
-        body = `<div class="dp-viewfinder dp-f-${filter}"><span class="dp-vf-c tl"></span><span class="dp-vf-c tr"></span><span class="dp-vf-c bl"></span><span class="dp-vf-c br"></span><span class="dp-vf-rec">${ic('fa-circle')} REC</span>${ui.busy === 'snap' ? `<span class="dp-flash"></span>` : ''}</div>
+        const char = D.charName();
+        const quick = [
+            char && ['fa-user', char, `${char}, how they look right now in the story`],
+            ['fa-camera-rotate', 'Selfie', 'a selfie of me, how I look right now'],
+            char && ['fa-user-group', 'Us', `me and ${char} together, a photo of the two of us right now`],
+            ['fa-person-half-dress', 'Mirror pic', 'a mirror pic of me, full body, in what I\'m wearing'],
+            ['fa-mountain-city', 'The scene', 'what is in front of me right now, the scene'],
+            ...D.people().filter((p) => p !== char).slice(0, 3).map((p) => ['fa-user', p, `${p}, how they look right now`]),
+        ].filter(Boolean);
+        body = `<div class="dp-viewfinder dp-f-${filter} ${ui.camShot ? 'has-shot' : ''}">${ui.camShot ? `<img src="${esc(ui.camShot)}" alt="">` : ''}<span class="dp-vf-c tl"></span><span class="dp-vf-c tr"></span><span class="dp-vf-c bl"></span><span class="dp-vf-c br"></span><span class="dp-vf-rec">${ic('fa-circle')} REC</span>${ui.busy === 'snap' ? `<span class="dp-flash"></span><span class="dp-vf-status">${esc(ui.camStatus || 'Taking the photo…')}</span>` : ''}</div>
             <div class="dp-chips dp-center">${D.FILTERS.map(([id, n]) => `<button type="button" class="dp-chipbtn ${id === filter ? 'on' : ''}" data-do="filter" data-arg="${id}">${n}</button>`).join('')}</div>
-            <form data-form="snap" class="dp-form"><input name="subject" placeholder="What are you photographing? (empty = the scene)" autocomplete="off"><button type="submit" class="dp-shutter" aria-label="Take photo" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'snap' ? ic('fa-spinner fa-spin') : ''}</button></form>
+            <div class="dp-sub">Who or what?</div>
+            <div class="dp-chips">${quick.map(([icon, label, text]) => `<button type="button" class="dp-chipbtn" data-do="subject" data-arg="${esc(text)}">${ic(icon)} ${esc(label)}</button>`).join('')}</div>
+            <form data-form="snap" class="dp-form"><input name="subject" id="dp-cam-subject" placeholder="Describe the photo (empty = the scene)" autocomplete="off" value="${esc(ui.camSubject || '')}">
+                <div class="dp-cam-opts">${ui.canImg ? `<label class="dp-cam-real"><input type="checkbox" name="real" ${real ? 'checked' : ''}> Real photo</label><select name="aspect">${['9:16', '1:1', '16:9'].map((a) => `<option ${a === (ui.camAspect || '9:16') ? 'selected' : ''}>${a}</option>`).join('')}</select>` : `<small class="dp-hint">${ui.canImg === null ? 'Checking for image generation…' : 'Turn on image generation to get real photos. For now photos are described in words.'}</small>`}</div>
+                <button type="submit" class="dp-shutter" aria-label="Take photo" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'snap' ? ic('fa-spinner fa-spin') : ''}</button></form>
             ${g.photos[0] ? `<div class="dp-sub">Last shot</div>${photo(g.photos[0])}` : ''}`;
-        h.do.filter = (f) => { ui.filter = f; api.render(); };
-        h.form.snap = (d) => busy(api, 'snap', () => D.snapPhoto(d.subject, filter), 'Saved to Photos', 'fa-image');
+        h.do.filter = (f) => { ui.camSubject = screen.querySelector('#dp-cam-subject')?.value || ''; ui.filter = f; api.render(); };
+        h.do.subject = (t) => { const i = screen.querySelector('#dp-cam-subject'); if (i) { i.value = t; i.focus(); } ui.camSubject = t; };
+        h.form.snap = (d) => {
+            ui.real = !!d.real; ui.camAspect = d.aspect || ui.camAspect; ui.camSubject = ''; ui.camStatus = ''; ui.camShot = '';
+            busy(api, 'snap', async () => { const p = await D.snapPhoto(d.subject, filter, { real: ui.canImg && !!d.real, aspect: d.aspect || '9:16', onStatus: (t) => { ui.camStatus = t; const el = screen.querySelector('.dp-vf-status'); if (el) el.textContent = t; } }); ui.camShot = p.image || ''; return p; }, 'Saved to Photos', 'fa-image');
+        };
     } else {
         body = g.photos.length ? `<div class="dp-photogrid">${g.photos.map(photo).join('')}</div>` : empty('fa-images', 'No photos yet', 'Snap something with the Camera.');
     }
