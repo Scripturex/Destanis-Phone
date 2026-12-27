@@ -1,4 +1,4 @@
-// Destani's Phone: OBGYN. Cycle, fertility and pregnancy tracking, birth control, a patient portal
+// Scripture's Phone Extension: OBGYN. Cycle, fertility and pregnancy tracking, birth control, a patient portal
 // (doctor and nurse messages, appointments, results, prescriptions), home pregnancy tests and baby extras.
 // Everyone involved is an adult. Saved with the chat in getMeta().destani.ob.
 //

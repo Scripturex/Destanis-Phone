@@ -52,7 +52,7 @@ export function formatCurrency(value, currency) {
     const key=lang()+':'+digits;
     if (!formatters.has(key)) formatters.set(key, new Intl.NumberFormat(lang()==='en'?'en-US':'ru-RU', { maximumFractionDigits:digits }));
     const number = formatters.get(key).format(Math.abs(amount));
-    // Destani's Phone: $12.50, £3, €9 (symbol first), the rest after the number.
+    // Scripture's Phone Extension: $12.50, £3, €9 (symbol first), the rest after the number.
     if (['USD','GBP','EUR','CAD','AUD','NZD','MXN'].includes(info.code)) return `${amount < 0 ? '−' : ''}${info.symbol}${new Intl.NumberFormat('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : digits, maximumFractionDigits: digits }).format(Math.abs(amount))}`;
     return `${amount < 0 ? '−' : ''}${number} ${info.symbol}`;
 }

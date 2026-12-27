@@ -1,4 +1,4 @@
-// Destani's Phone: make a real picture from a description (Camera, Messages…).
+// Scripture's Phone Extension: make a real picture from a description (Camera, Messages…).
 // Uses the phone's own image connection when set up; in PocketTavern it falls back to the app's
 // image generator (Settings → Extensions → Image generation).
 import { isImageGenAvailable, generatePostImage, getUserName } from './social.js';

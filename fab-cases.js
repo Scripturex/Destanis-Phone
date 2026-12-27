@@ -1,4 +1,4 @@
-// Destani's Phone: 25 extra chat buttons, each a little phone in a themed case (seen from the back).
+// Scripture's Phone Extension: 25 extra chat buttons, each a little phone in a themed case (seen from the back).
 
 const R = (n) => Array.from({length: n}, (_, i) => i);
 // A phone seen from the back, wearing a case. art = the case print (clipped to the case).

@@ -1,5 +1,5 @@
-// Destani's Phone: emoji packs for every text box (Messages, Discord, Twitch, Snapchat, Couples…).
-// A small smiley button sits next to each box; tap it for Cute, Kawaii, Coquette, Little, Daddy Dom,
+// Scripture's Phone Extension: emoji packs for every text box (Messages, Discord, Twitch, Snapchat, Couples…).
+// A small smiley button sits next to each box; tap it for Cute, Kawaii, Coquette, Cutesy, Dominant,
 // Soft Goth and Hearts packs, plus "Mine" for your own emojis and text faces.
 import { getSettings } from './state.js';
 import { saveSettingsDebounced } from '../../../../script.js';
@@ -8,8 +8,8 @@ export const EMOJI_PACKS = [
     ['cute', 'Cute', '🥺', '🥺 🥹 😚 🫶 💕 💗 💞 💖 🌸 🌷 🌼 🧸 🐰 🐻 🐱 🐶 🐥 🍓 🍰 🧁 🍡 🌈 ✨ 💫 🦋 🌙 ⭐ 🍬 🫧 😊 🤭 😳 🙈 💐 🎈'],
     ['kawaii', 'Kawaii', '(˶ᵔ ᵕ ᵔ˶)', '(˶ᵔ ᵕ ᵔ˶)|(｡•ᴗ•｡)|ʕ•ᴥ•ʔ|(づ｡◕‿‿◕｡)づ|૮ ˶ᵔ ᵕ ᵔ˶ ა|(っ˘ω˘ς )|(〃▽〃)|(≧◡≦) ♡|⸜(｡˃ ᵕ ˂ )⸝♡|(๑>◡<๑)|(｡>﹏<｡)|ପ(๑•ᴗ•๑)ଓ ♡|(ᵔᴥᵔ)|/ᐠ｡ꞈ｡ᐟ\\|૮₍ ˃ ⤙ ˂ ₎ა|( ˘ ³˘)♥|(˘︶˘).｡*♡|(*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ|(⁄ ⁄•⁄ω⁄•⁄ ⁄)|(｡•́︿•̀｡)|٩(◕‿◕)۶|ᕙ(⇀‸↼‶)ᕗ|(´｡• ω •｡`)|(=^･ω･^=)'],
     ['coquette', 'Coquette', '🎀', '🎀 🩰 🦢 🍒 💌 🩷 🤍 🫧 🕯️ 🪞 💄 👑 🌹 🥀 🍓 🧁 🫖 💋 🩵 🐚 🦪 🍰 🪷 💍 👛 🧴 🥂 🌷|⋆˚࿔ 🎀 ˚⋆|♡ ༘⋆|✧˖°|₊˚⊹♡ 🎀|˚₊‧꒰ა 🩷 ໒꒱ ‧₊˚'],
-    ['little', 'Little', '🧸', '🧸 🍼 🍭 🎀 🦄 🖍️ 🧃 🌈 🐣 🍪 ⭐ 🌙 💤 🎠 🫧 🩷 🐰 🧁 🍬 🎈 🪀 🧩 🛝 🌟 🦋|🥺👉👈|(｡•́︿•̀｡)|sowwy 🥺|pwease? 🥺🎀|snuggles 🧸'],
-    ['daddy', 'Daddy Dom', '🖤', '🖤 ⛓️ 🥃 👔 ⌚ 🗝️ 🔒 🕶️ 💼 🐺 🔥 😈 🤵 🫦 💋 👑 🥀 🚘 💸 🍷 🪢 🌑 ♠️|good girl 🖤|yes sir 🖤|come here. 🖤|that’s my girl 😈|behave 🔒|mine. ⛓️'],
+    ['cutesy', 'Cutesy', '🧸', '🧸 🍼 🍭 🎀 🦄 🖍️ 🧃 🌈 🐣 🍪 ⭐ 🌙 💤 🎠 🫧 🩷 🐰 🧁 🍬 🎈 🪀 🧩 🛝 🌟 🦋|🥺👉👈|(｡•́︿•̀｡)|sowwy 🥺|pwease? 🥺🎀|snuggles 🧸'],
+    ['dominant', 'Dominant', '🖤', '🖤 ⛓️ 🥃 👔 ⌚ 🗝️ 🔒 🕶️ 💼 🐺 🔥 😈 🤵 🫦 💋 👑 🥀 🚘 💸 🍷 🪢 🌑 ♠️|good girl 🖤|yes sir 🖤|come here. 🖤|that’s my girl 😈|behave 🔒|mine. ⛓️'],
     ['goth', 'Soft Goth', '🦇', '🦇 🕸️ 🖤 🌙 🔮 🥀 ⚰️ 🕯️ 🩸 💀 👻 🌑 🪦 🐈‍⬛ 🍷 🗡️ 🌹 ⛓️ 🧛‍♀️ 🦴 🪄 🌫️|†|⛧|☾|✟'],
     ['hearts', 'Hearts', '💗', '❤️ 🩷 🧡 💛 💚 🩵 💙 💜 🖤 🤍 🤎 💕 💞 💓 💗 💖 💘 💝 💟 ❣️ 💔 ❤️‍🔥 ❤️‍🩹 ♡ ♥ ღ ❥ ꨄ'],
 ];

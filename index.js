@@ -24,10 +24,10 @@ import { listPhoneImageBlocks } from './external-image-blocks.js';
 import { dpSync } from './destani.js';
 import { openPhoneApp } from './ui.js';
 
-// Destani's Phone: toasts for new voicemails, Cash App money, deliveries… written by the story.
+// Scripture's Phone Extension: toasts for new voicemails, Cash App money, deliveries… written by the story.
 function syncDestani(silent = false) {
     try { for (const n of dpSync(silent).slice(0, 4)) toast(n.text, n.icon, null, () => openPhoneApp(n.app)); }
-    catch (e) { console.warn("[Destani's Phone]", e); }
+    catch (e) { console.warn("[Scripture's Phone Extension]", e); }
 }
 
 
@@ -60,7 +60,7 @@ function setupSettingsPanel() {
     <div class="gp-settings-header">
         <div class="gp-settings-title">
             <span class="gp-settings-status-dot" aria-hidden="true"></span>
-            <span><b>Destani’s Phone</b><small id="gp-settings-status"></small></span>
+            <span><b>Scripture’s Phone Extension</b><small id="gp-settings-status"></small></span>
         </div>
         
     </div>

@@ -1,4 +1,4 @@
-// Destani's Phone: the extra apps (Stores, DoorDash, Music, Find My, Camera, Weather, Health, Burner,
+// Scripture's Phone Extension: the extra apps (Stores, DoorDash, Music, Find My, Camera, Weather, Health, Burner,
 // Snoop, Cash, Stocks & Crypto, Bets, Gigs, Horoscope, Truth or Dare, Pet, Voicemail, Cryptid Map,
 // Dream Journal, Ex Files, Closet, Scratch-Offs).
 //
@@ -1009,7 +1009,7 @@ export function dpSync(silent = false) {
         out.push(...absorbLifeTags(s.keys, isPhoneAppInstalled, silent));
         const bets = settleBets(); if (!silent) out.push(...bets.filter(() => isPhoneAppInstalled('bets')));
         if (changed) saveMeta();
-    } catch (e) { console.warn("[Destani's Phone] sync", e); }
+    } catch (e) { console.warn("[Scripture's Phone Extension] sync", e); }
     return out;
 }
 

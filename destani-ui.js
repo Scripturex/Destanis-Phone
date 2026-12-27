@@ -1,4 +1,4 @@
-// Screens for Destani's Phone's extra apps (data and logic in destani.js).
+// Screens for Scripture's Phone Extension's extra apps (data and logic in destani.js).
 import * as D from './destani.js';
 import { petSvg } from './pets.js';
 import * as N from './netflix.js';
@@ -53,7 +53,7 @@ export function renderDpApp(screen, id, api) {
     let root;
     const handlers = { do: {}, form: {} };
     try { root = R(screen, api, handlers); } catch (e) {
-        console.error("[Destani's Phone] render failed", e);
+        console.error("[Scripture's Phone Extension] render failed", e);
         root = shell(screen, id, `<div class="dp-empty">${ic('fa-triangle-exclamation')}<h3>Something went wrong</h3><p>${esc(e.message)}</p></div>`);
     }
     if (!root) return;

@@ -13,7 +13,7 @@ import { readPhoneMessage } from './message-sources.js';
 import { captureRoleplaySms, extractRoleplaySms, hasMixedRoleplaySms } from './roleplay-sms.js';
 import { cleanContactName, contactNameKey, redirectedContactKey, resolveIdentity, repairContactMetadata } from './contact-identity.js';
 
-// Destani's Phone keeps its own settings (so it can sit next to the normal phone),
+// Scripture's Phone Extension keeps its own settings (so it can sit next to the normal phone),
 // but shares the per-chat data, so texts, contacts and the bank carry over between them.
 export const EXT_NAME = 'destaniphone';
 // Версия для сверки инстансов (ПК ↔ айфон): видна в настройках и в консоли.
@@ -149,7 +149,7 @@ export function getSettings() {
         extension_settings[EXT_NAME] = defaultSettings();
     }
     const s = extension_settings[EXT_NAME];
-    s.lang = 'en'; // Destani's Phone is English-only
+    s.lang = 'en'; // Scripture's Phone Extension is English-only
     const def = defaultSettings();
     // Миграция со старой объединённой опции «префилл + фигурные пробелы»:
     // если отдельного флага ещё нет, сохраняем прежнее поведение пользователя.

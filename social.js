@@ -3469,7 +3469,7 @@ async function _withKeyRotation(run) {
             const next = switchImageKey(1);
             if (!next) throw e;
             try { document.dispatchEvent(new CustomEvent('gp-image-key-switched', { detail: next.label })); } catch { /* ignore */ }
-            console.info(`[Destani's Phone] image key switched to ${next.label}`);
+            console.info(`[Scripture's Phone Extension] image key switched to ${next.label}`);
         }
     }
 }

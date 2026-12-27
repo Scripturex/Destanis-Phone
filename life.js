@@ -1,4 +1,4 @@
-// Destani's Phone: Snapchat, Doorbell camera, Tarot, Couples and Wedding planner.
+// Scripture's Phone Extension: Snapchat, Doorbell camera, Tarot, Couples and Wedding planner.
 // Everything is saved with the chat in getMeta().destani (snap, door, tarot, couple, wed).
 // Everyone involved is an adult.
 //

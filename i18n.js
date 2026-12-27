@@ -2,7 +2,7 @@
 import { getSettings } from './state.js';
 import { EXTRA_TRANSLATIONS, EXTRA_TRANSLATION_RULES } from './i18n-extra.js';
 
-// Destani's Phone is English-only.
+// Scripture's Phone Extension is English-only.
 export function lang() {
     return 'en';
 }

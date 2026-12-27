@@ -234,7 +234,7 @@ function brand(name) { return `<i class="fa-brands ${name}"></i>`; }
 
 // ═══ FAB ═══
 
-// Destani's Phone: the chat button can be a Coffin (default), Crescent Moon, Bat Phone or Ouija Planchette.
+// Scripture's Phone Extension: the chat button can be a Coffin (default), Crescent Moon, Bat Phone or Ouija Planchette.
 const FAB_CLASSIC = [['coffin', 'Coffin'], ['moon', 'Crescent Moon'], ['bat', 'Bat Phone'], ['planchette', 'Ouija Planchette']];
 export const FAB_STYLES = [...FAB_CLASSIC, ...CASES.map((c) => [c.id, c.name])];
 export function fabArt(style) {
@@ -255,7 +255,7 @@ export function applyFabStyle() {
     fab.classList.add('dp-fab');
     fab.querySelector('.dp-fab-art')?.remove();
     fab.insertAdjacentHTML('afterbegin', fabArt(style));
-    fab.setAttribute('aria-label', "Open Destani's Phone");
+    fab.setAttribute('aria-label', "Open Scripture's Phone Extension");
 }
 let _fabCount = null;
 let _fabPingTimer = null;
@@ -495,7 +495,7 @@ function createPhone() {
 }
 
 // ═══ Скины и кастомный CSS ═══
-// Destani's Phone: the photo themes. Each brings its own picture from assets/themes/.
+// Scripture's Phone Extension: the photo themes. Each brings its own picture from assets/themes/.
 const PHOTO_SKINS = ['gilded', 'cathedral', 'candy', 'sunflower', 'pomegranate', 'haze', 'castle', 'stag', 'meadow', 'pond', 'diamond', 'starfall', 'bats', 'gloss'];
 const PHOTO_FILES = { gilded: 'gilded-night', cathedral: 'rose-cathedral', candy: 'cotton-candy', sunflower: 'sunflower', pomegranate: 'pomegranate', haze: 'green-haze', castle: 'misty-castle', stag: 'crimson-stag', meadow: 'frog-meadow', pond: 'frog-pond', diamond: 'diamond-moon', starfall: 'starfall', bats: 'bat-night', gloss: 'lip-gloss' };
 const photoWallpaper = (skin) => PHOTO_SKINS.includes(skin) ? new URL(`./assets/themes/${PHOTO_FILES[skin]}.jpg`, import.meta.url).href : '';

@@ -24,7 +24,7 @@ export function getBank() {
     const m = getMeta();
     const fresh = !m.bank || typeof m.bank !== 'object' || Array.isArray(m.bank);
     if (fresh) {
-        // Destani's Phone: dollars, $800 to $4,800 to start.
+        // Scripture's Phone Extension: dollars, $800 to $4,800 to start.
         const opening = (8 + Math.floor(Math.random() * 41)) * 100;
         m.bank = { balance:opening, currency:'USD', openingBalance:opening, openingAt:Date.now() };
     }

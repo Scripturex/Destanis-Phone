@@ -1,4 +1,4 @@
-// Destani's Phone: Netflix. Shows are made up by the AI for the story's world (never real Netflix titles).
+// Scripture's Phone Extension: Netflix. Shows are made up by the AI for the story's world (never real Netflix titles).
 // Saved with the chat in getMeta().destani.nf. The story can write:
 //   <!--tel:nf:{"from":"Liam","show":"Title","note":"you NEED to watch this"}-->   a recommendation → My List
 //   <!--tel:nf:{"from":"Liam","show":"Title","type":"ahead","note":"watched 2 episodes without you"}-->
