@@ -1,6 +1,6 @@
 // More apps: Mail, Groceries & Pantry, Recipes, Photos, My Car, Work, Trips, Reservations, Boards,
 // Forum, Local News, Family, Wishlist, Their Phone, Glam, House Hunt, Owl Post, Daily Prophet,
-// Castle Map, Howlers and Revision. One file for all three phones: PHONE says which phone this is.
+// Castle Map, Howlers, Revision and Dom Dungeon. One file for all three phones: PHONE says which phone this is.
 // Everything is saved with the chat in getMeta().more[appId].
 import { getMeta, saveMeta, isPhoneAppInstalled, getRpNow } from './state.js';
 import { generateRaw } from '../../../../script.js';
@@ -572,6 +572,7 @@ export const MORE_FILLS = [
     ['prophet', 'Daily Prophet', 'fa-newspaper', () => news('prophet').items.length > 0, async () => plural(await fetchNews('prophet'), 'story', 'stories')],
     ['owlpost', 'Owl Post', 'fa-feather', () => owl().letters.length > 0, async () => plural(await checkOwls(), 'letter')],
     ['gear', 'Wand & broom', 'fa-wand-sparkles', () => !!store('gear').filled, async () => (await import('./gear.js')).fillGear()],
+    ['dungeon', 'Dom Dungeon', 'fa-mask', () => !!store('dungeon').filled, async () => ((await import('./dungeon.js')).fillDungeon()).then(() => 'set up')],
 ].filter(([id]) => MORE_APPS.includes(id));
 
 // ── What the story should know ──
@@ -591,5 +592,6 @@ export function moreInjectBlock() {
     if (on('castlemap') && m.castlemap.me) L.push(`${userName()} is at ${m.castlemap.me} (by the castle map).`);
     if (on('gear') && m.gear.line) L.push(m.gear.line);
     if (on('pet') && m.pet.line) L.push(m.pet.line);
+    if (on('dungeon') && m.dungeon.line) L.push(m.dungeon.line);
     return L.length ? `[PHONE APPS] ${L.join(' ')}` : '';
 }

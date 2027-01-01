@@ -25,6 +25,7 @@ export const MORE = [
     ['castlemap', 'Castle Map', 'fa-map', '#9c7743', 'H', 'Where everyone is in the castle'],
     ['howlers', 'Howlers', 'fa-envelope-open-text', '#b8322a', 'WH', 'Screaming letters'],
     ['gear', 'Wand & Broom', 'fa-wand-sparkles', '#6b4f2a', 'WH', 'Stats, condition and repair shops'],
+    ['dungeon', 'Dom Dungeon', 'fa-mask', '#7a1026', 'D', 'Members only: contract, galas and the island'],
     ['revision', 'Revision', 'fa-graduation-cap', '#4c6ef5', 'H', 'Flashcards, quizzes and a study plan'],
 ].filter((a) => a[4].includes(PHONE));
 export const MORE_APPS = MORE.map((a) => a[0]);

@@ -13,9 +13,9 @@ and a spooky chat button.
 If you also have the normal Phone-ST installed, turn one of them off: they can't run at the same time.
 Your texts, contacts and bank are shared between them, so nothing is lost when you switch.
 
-## Every app (66)
+## Every app (67)
 
-All 66 apps on Scripture’s Phone. Some start hidden (OnlyFans, Channels, Casino, Maps and others): add them from the App Store, or use Settings → Set up → Every app.
+All 67 apps on Scripture’s Phone. Some start hidden (OnlyFans, Channels, Casino, Maps and others): add them from the App Store, or use Settings → Set up → Every app.
 
 | App | What it does |
 |---|---|
@@ -81,6 +81,7 @@ All 66 apps on Scripture’s Phone. Some start hidden (OnlyFans, Channels, Casin
 | Their Phone | Peek at their phone |
 | Glam | Makeup bag with standard sections or your own (add, rename, reorder, remove and clear sections), "Do my makeup", saved hairstyles with "Do my hair" (the story knows your hair today), and appointments |
 | House Hunt | Homes to rent or buy |
+| Dom Dungeon | The private member app of the Dom Dungeon club: member card and net worth check, your contract with its renewal countdown, limits and perks, the poaching window and past contracts, the law team (notices, fines, hearings and a private complaint form), gala RSVPs and the charity auction, dungeon room booking, villa and yacht, the concierge, the island map and travel, plus discreet vanishing messages, the gossip feed and rare notes from the founder. Check your phone in at the dungeon door and collect it after. The story knows your contract, RSVPs, bookings and fines |
 | Scratch-Offs | Scratch lottery tickets with your finger; winnings go to your bank |
 | Appearance | Themes and wallpapers |
 | Settings | Phone settings |
